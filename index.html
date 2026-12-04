@@ -43,8 +43,11 @@
         --accent-wash:#2a2018;
         --tag-bg:     #241f18;
         --tag-ink:    #b7ac97;
+        --accent2:    #7fb39a;
+        --accent3:    #93a8dd;
       }
     }
+    :root { --accent2: #4f7a63; --accent3: #4a5f8c; }
 
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
@@ -131,11 +134,6 @@
     h2 {
       font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.14em;
       color: var(--accent); font-weight: 700; margin: 0 0 18px;
-      display: flex; align-items: center; gap: 11px;
-    }
-    h2::before {
-      content: ""; flex: 0 0 auto; width: 20px; height: 2px;
-      background: var(--accent); border-radius: 2px; opacity: .85;
     }
     p { margin: 0 0 14px; }
     p:last-child { margin-bottom: 0; }
@@ -196,19 +194,37 @@
     .fact .lede-in { color: var(--ink); font-weight: 650; }
     @media (prefers-color-scheme: dark) { .fact:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.4); } }
 
-    /* ---------- Sticky sub-nav ---------- */
+    /* ---------- By the numbers ---------- */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 8px 0 36px; }
+    .stat {
+      background: var(--paper-card); border: 1px solid var(--rule); border-radius: 12px;
+      padding: 20px 20px 18px; transition: transform .14s ease, box-shadow .14s ease;
+    }
+    .stat:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(80,50,30,0.10); }
+    @media (prefers-color-scheme: dark) { .stat:hover { box-shadow: 0 10px 26px rgba(0,0,0,0.4); } }
+    .stat .num { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; font-size: 2.3rem; font-weight: 600; line-height: 1; }
+    .stat .label { margin-top: 8px; color: var(--ink-soft); font-size: 0.88rem; line-height: 1.4; }
+    .stat.c1 .num { color: var(--accent); }
+    .stat.c2 .num { color: var(--accent2); }
+    .stat.c3 .num { color: var(--accent3); }
+    .stat.c4 .num { color: var(--ink); }
+
+    /* ---------- Sticky sub-nav (floating pill) ---------- */
+    .subnav-wrap { position: sticky; top: 14px; z-index: 10; display: flex; justify-content: center; pointer-events: none; }
     .subnav {
-      position: sticky; top: 0; z-index: 10;
-      display: flex; gap: 22px; overflow-x: auto;
-      padding: 14px 22px; margin: 0 auto; max-width: 760px;
-      background: color-mix(in srgb, var(--paper) 88%, transparent);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--rule);
-      font-size: 0.88rem; font-weight: 600;
+      pointer-events: auto;
+      display: flex; gap: 18px; overflow-x: auto; max-width: calc(100% - 20px);
+      padding: 11px 22px; border-radius: 999px;
+      background: color-mix(in srgb, var(--paper-card) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--rule);
+      box-shadow: 0 8px 28px rgba(80,50,30,0.10);
+      font-size: 0.85rem; font-weight: 600;
       scrollbar-width: none;
     }
+    @media (prefers-color-scheme: dark) { .subnav { box-shadow: 0 8px 28px rgba(0,0,0,0.35); } }
     .subnav::-webkit-scrollbar { display: none; }
-    .subnav a { color: var(--ink-faint); border-bottom: none; white-space: nowrap; padding: 4px 0; transition: color .15s ease; }
+    .subnav a { color: var(--ink-faint); border-bottom: none; white-space: nowrap; padding: 3px 2px; transition: color .15s ease; }
     .subnav a:hover { color: var(--ink-soft); }
     .subnav a.active { color: var(--accent); }
 
@@ -270,15 +286,36 @@
       </div>
     </header>
 
-    <nav class="subnav" id="subnav" aria-label="Section navigation">
-      <a href="#about" data-sec="about">About</a>
-      <a href="#agentic" data-sec="agentic">Agentic AI</a>
-      <a href="#interests" data-sec="interests">Interests</a>
-      <a href="#experience" data-sec="experience">Experience</a>
-      <a href="#news" data-sec="news">News</a>
-      <a href="#publications" data-sec="publications">Publications</a>
-      <a href="#projects" data-sec="projects">Projects</a>
-    </nav>
+    <div class="stats" aria-label="Research highlights">
+      <div class="stat c1">
+        <div class="num">4</div>
+        <div class="label">Publications spanning AI safety, systems, and medical imaging</div>
+      </div>
+      <div class="stat c2">
+        <div class="num">+20pts</div>
+        <div class="label">Generalization gain from a weight-editing study on unseen clinical tasks</div>
+      </div>
+      <div class="stat c3">
+        <div class="num">80%</div>
+        <div class="label">Accuracy automating ticker labeling with NLP and fuzzy matching</div>
+      </div>
+      <div class="stat c4">
+        <div class="num">05/2028</div>
+        <div class="label">Expected PhD graduation, Fordham University</div>
+      </div>
+    </div>
+
+    <div class="subnav-wrap">
+      <nav class="subnav" id="subnav" aria-label="Section navigation">
+        <a href="#about" data-sec="about">About</a>
+        <a href="#agentic" data-sec="agentic">Agentic AI</a>
+        <a href="#interests" data-sec="interests">Interests</a>
+        <a href="#experience" data-sec="experience">Experience</a>
+        <a href="#news" data-sec="news">News</a>
+        <a href="#publications" data-sec="publications">Publications</a>
+        <a href="#projects" data-sec="projects">Projects</a>
+      </nav>
+    </div>
 
     <main>
       <section id="about">
