@@ -10,6 +10,9 @@
   <meta property="og:title" content="Naseem Machlovi" />
   <meta property="og:description" content="PhD researcher at Fordham University: trustworthy ML, AI safety, and agentic AI." />
   <meta property="og:url" content="https://machlovi.github.io" />
+  <meta property="og:image" content="https://machlovi.github.io/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://machlovi.github.io/og-image.png" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>📄</text></svg>" />
 
   <style>
@@ -193,6 +196,32 @@
     .fact .lede-in { color: var(--ink); font-weight: 650; }
     @media (prefers-color-scheme: dark) { .fact:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.4); } }
 
+    /* ---------- Sticky sub-nav ---------- */
+    .subnav {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; gap: 22px; overflow-x: auto;
+      padding: 14px 22px; margin: 0 auto; max-width: 760px;
+      background: color-mix(in srgb, var(--paper) 88%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.88rem; font-weight: 600;
+      scrollbar-width: none;
+    }
+    .subnav::-webkit-scrollbar { display: none; }
+    .subnav a { color: var(--ink-faint); border-bottom: none; white-space: nowrap; padding: 4px 0; transition: color .15s ease; }
+    .subnav a:hover { color: var(--ink-soft); }
+    .subnav a.active { color: var(--accent); }
+
+    /* ---------- Scroll fade-in ---------- */
+    section { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+    section.in-view { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      section { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* Keep anchored sections clear of the sticky sub-nav */
+    section[id] { scroll-margin-top: 54px; }
+
     /* ---------- Footer ---------- */
     footer { border-top: 1px solid var(--rule); padding: 26px 0 60px; color: var(--ink-faint); font-size: 0.88rem; }
     footer a { color: var(--ink-faint); }
@@ -241,8 +270,18 @@
       </div>
     </header>
 
+    <nav class="subnav" id="subnav" aria-label="Section navigation">
+      <a href="#about" data-sec="about">About</a>
+      <a href="#agentic" data-sec="agentic">Agentic AI</a>
+      <a href="#interests" data-sec="interests">Interests</a>
+      <a href="#experience" data-sec="experience">Experience</a>
+      <a href="#news" data-sec="news">News</a>
+      <a href="#publications" data-sec="publications">Publications</a>
+      <a href="#projects" data-sec="projects">Projects</a>
+    </nav>
+
     <main>
-      <section>
+      <section id="about">
         <h2>About</h2>
         <p class="lead">
           I study how to make modern AI systems trustworthy. As large language models and autonomous
@@ -258,7 +297,7 @@
         </p>
       </section>
 
-      <section>
+      <section id="agentic">
         <h2>Agentic AI (current focus)</h2>
         <div class="highlight">
           <div class="label">What I am working on now</div>
@@ -274,7 +313,7 @@
         </div>
       </section>
 
-      <section>
+      <section id="interests">
         <h2>Research interests</h2>
         <div class="interests">
           <div class="interest">
@@ -296,7 +335,7 @@
         </div>
       </section>
 
-      <section>
+      <section id="experience">
         <div class="section-head">
           <h2>Experience</h2>
           <a class="btn ghost" href="https://www.linkedin.com/in/naseem-machlovi/" target="_blank" rel="noopener">
@@ -344,11 +383,19 @@
             </div>
           </div>
           <div class="exp">
-            <div class="span">Summer 2023, 2024</div>
+            <div class="span">06/2024 &ndash; 08/2024</div>
             <div>
               <p class="role">Risk Reporting Analyst Intern</p>
               <div class="org">Voya Investment Management, New York, NY</div>
               <div class="about">Designed a workflow for training LLMs on a local SQL database, reducing query evaluation time 30%; built a Python ETL pipeline for historical Bloomberg data.</div>
+            </div>
+          </div>
+          <div class="exp">
+            <div class="span">06/2023 &ndash; 08/2023</div>
+            <div>
+              <p class="role">Risk Reporting Analyst Intern</p>
+              <div class="org">Voya Investment Management, New York, NY</div>
+              <div class="about">Automated Blackrock report downloads with a Python script, built a Power Automate flow for Power BI reports, and identified outliers in risk reports.</div>
             </div>
           </div>
           <div class="exp">
@@ -362,7 +409,7 @@
         </div>
       </section>
 
-      <section>
+      <section id="news">
         <h2>News</h2>
         <ul class="news">
           <li>
@@ -384,7 +431,7 @@
         </ul>
       </section>
 
-      <section>
+      <section id="publications">
         <h2>Selected publications</h2>
         <div class="pub-list">
 
@@ -464,7 +511,7 @@
         </p>
       </section>
 
-      <section>
+      <section id="projects">
         <h2>Projects</h2>
         <div class="proj-list">
           <div class="proj">
@@ -497,5 +544,34 @@
     </footer>
 
   </div>
+
+  <script>
+    // Scroll fade-in: reveal each section once it enters the viewport.
+    const sections = document.querySelectorAll('main section[id]');
+    const revealObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealObserver.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.12 });
+    sections.forEach((s) => revealObserver.observe(s));
+
+    // Sticky sub-nav: highlight the link for whichever section is in view.
+    const navLinks = document.querySelectorAll('.subnav a');
+    const navByName = Object.fromEntries([...navLinks].map((a) => [a.dataset.sec, a]));
+    const navObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const link = navByName[entry.target.id];
+        if (!link) continue;
+        if (entry.isIntersecting) {
+          navLinks.forEach((a) => a.classList.remove('active'));
+          link.classList.add('active');
+        }
+      }
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    sections.forEach((s) => navObserver.observe(s));
+  </script>
 </body>
 </html>
