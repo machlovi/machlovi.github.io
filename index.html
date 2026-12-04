@@ -43,11 +43,8 @@
         --accent-wash:#2a2018;
         --tag-bg:     #241f18;
         --tag-ink:    #b7ac97;
-        --accent2:    #7fb39a;
-        --accent3:    #93a8dd;
       }
     }
-    :root { --accent2: #4f7a63; --accent3: #4a5f8c; }
 
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
@@ -194,21 +191,6 @@
     .fact .lede-in { color: var(--ink); font-weight: 650; }
     @media (prefers-color-scheme: dark) { .fact:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.4); } }
 
-    /* ---------- By the numbers ---------- */
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 8px 0 36px; }
-    .stat {
-      background: var(--paper-card); border: 1px solid var(--rule); border-radius: 12px;
-      padding: 20px 20px 18px; transition: transform .14s ease, box-shadow .14s ease;
-    }
-    .stat:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(80,50,30,0.10); }
-    @media (prefers-color-scheme: dark) { .stat:hover { box-shadow: 0 10px 26px rgba(0,0,0,0.4); } }
-    .stat .num { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; font-size: 2.3rem; font-weight: 600; line-height: 1; }
-    .stat .label { margin-top: 8px; color: var(--ink-soft); font-size: 0.88rem; line-height: 1.4; }
-    .stat.c1 .num { color: var(--accent); }
-    .stat.c2 .num { color: var(--accent2); }
-    .stat.c3 .num { color: var(--accent3); }
-    .stat.c4 .num { color: var(--ink); }
-
     /* ---------- Sticky sub-nav (floating pill) ---------- */
     .subnav-wrap { position: sticky; top: 14px; z-index: 10; display: flex; justify-content: center; pointer-events: none; }
     .subnav {
@@ -304,25 +286,6 @@
         </div>
       </div>
     </header>
-
-    <div class="stats" aria-label="Research highlights">
-      <div class="stat c1">
-        <div class="num">4</div>
-        <div class="label">Publications spanning AI safety, systems, and medical imaging</div>
-      </div>
-      <div class="stat c2">
-        <div class="num">+20pts</div>
-        <div class="label">Generalization gain from a weight-editing study on unseen clinical tasks</div>
-      </div>
-      <div class="stat c3">
-        <div class="num">80%</div>
-        <div class="label">Accuracy automating ticker labeling with NLP and fuzzy matching</div>
-      </div>
-      <div class="stat c4">
-        <div class="num">05/2028</div>
-        <div class="label">Expected PhD graduation, Fordham University</div>
-      </div>
-    </div>
 
     <div class="subnav-wrap">
       <nav class="subnav" id="subnav" aria-label="Section navigation">
@@ -545,9 +508,29 @@
             <div class="yr">2026</div>
             <div>
               <div class="title">Comparative Analysis of 3D CNN, nnU-Net, and SAM2-based Models for Knee MRI Segmentation</div>
-              <div class="auth">D. Arsoy, C. M. Deniz, O. Cigdem, <b>N. Machlovi</b></div>
-              <div class="where">Osteoarthritis Imaging</div>
+              <div class="auth"><b>N. Machlovi</b>, D. Arsoy, C. M. Deniz, O. Cigdem</div>
+              <div class="where">Osteoarthritis Imaging 6, 100435</div>
               <div class="tags"><span class="tag">medical imaging</span><span class="tag">3D segmentation</span></div>
+            </div>
+          </div>
+
+          <div class="pub">
+            <div class="yr">2026</div>
+            <div>
+              <div class="title">Predicting Time-to-Pain Progression in Knee Osteoarthritis: A Clinical and Radiomics Feature Analysis</div>
+              <div class="auth"><b>N. Machlovi</b>, R. Soyak, E. Montin, K. Cho, V. Mazzoli, C. M. Deniz, et al.</div>
+              <div class="where">Osteoarthritis Imaging 6, 100434</div>
+              <div class="tags"><span class="tag">radiomics</span><span class="tag">osteoarthritis</span><span class="tag">outcome prediction</span></div>
+            </div>
+          </div>
+
+          <div class="pub">
+            <div class="yr">2026</div>
+            <div>
+              <div class="title">Accurate Segmentations of the Femur and Acetabulum on Volumetric 3 Tesla Magnetic Resonance Imaging for Femoroacetabular Impingement Evaluation</div>
+              <div class="auth">O. Cigdem, E. Montin, <b>N. Machlovi</b>, J. Lee, R. Lattanzi</div>
+              <div class="where">Osteoarthritis and Cartilage 34 (6), 968&ndash;969</div>
+              <div class="tags"><span class="tag">medical imaging</span><span class="tag">3D segmentation</span><span class="tag">hip MRI</span></div>
             </div>
           </div>
 
