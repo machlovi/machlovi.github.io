@@ -228,11 +228,11 @@
     .subnav a:hover { color: var(--ink-soft); }
     .subnav a.active { color: var(--accent); }
 
-    /* ---------- Scroll fade-in ---------- */
-    section { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
-    section.in-view { opacity: 1; transform: translateY(0); }
+    /* ---------- Scroll fade-in, staggered per item ---------- */
+    .fade-item { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+    .fade-item.in-view { opacity: 1; transform: translateY(0); }
     @media (prefers-reduced-motion: reduce) {
-      section { opacity: 1; transform: none; transition: none; }
+      .fade-item { opacity: 1; transform: none; transition: none; }
     }
 
     /* Keep anchored sections clear of the sticky sub-nav */
@@ -583,8 +583,28 @@
   </div>
 
   <script>
-    // Scroll fade-in: reveal each section once it enters the viewport.
-    const sections = document.querySelectorAll('main section[id]');
+    // Scroll fade-in: reveal items one by one (staggered) as each section enters the viewport.
+    const STAGGER_MS = 70;
+    const ITEM_SELECTORS = {
+      about: ':scope > p',
+      agentic: '.highlight',
+      interests: '.interest',
+      experience: '.exp',
+      news: '.news > li',
+      publications: '.pub',
+      projects: '.proj',
+    };
+    const fadeItems = [];
+    for (const [id, sel] of Object.entries(ITEM_SELECTORS)) {
+      const section = document.getElementById(id);
+      if (!section) continue;
+      const items = section.querySelectorAll(sel);
+      items.forEach((el, i) => {
+        el.classList.add('fade-item');
+        el.style.transitionDelay = (i * STAGGER_MS) + 'ms';
+        fadeItems.push(el);
+      });
+    }
     const revealObserver = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
@@ -593,7 +613,10 @@
         }
       }
     }, { threshold: 0.12 });
-    sections.forEach((s) => revealObserver.observe(s));
+    fadeItems.forEach((el) => revealObserver.observe(el));
+
+    // Sections themselves no longer fade (items inside them do); still needed for nav tracking below.
+    const sections = document.querySelectorAll('main section[id]');
 
     // Sticky sub-nav: highlight the link for whichever section is in view.
     const navLinks = document.querySelectorAll('.subnav a');
