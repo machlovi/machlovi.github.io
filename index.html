@@ -229,10 +229,29 @@
     .subnav a.active { color: var(--accent); }
 
     /* ---------- Scroll fade-in, staggered per item ---------- */
+    /* Fallback path: one-shot fade when the item crosses into view. */
     .fade-item { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
     .fade-item.in-view { opacity: 1; transform: translateY(0); }
+
+    /* Weighted fade: opacity and lift track scroll position continuously rather
+       than flipping once. Only where the browser drives animations off a view
+       timeline; the class is set from JS after a support check. */
+    @keyframes weighted-fade {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @supports (animation-timeline: view()) {
+      html.scroll-driven .fade-item {
+        opacity: 1; transform: none; transition: none;
+        animation: weighted-fade linear both;
+        animation-timeline: view();
+        animation-range: entry 10% entry 85%;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .fade-item { opacity: 1; transform: none; transition: none; }
+      html.scroll-driven .fade-item { animation: none; opacity: 1; transform: none; }
     }
 
     /* Keep anchored sections clear of the sticky sub-nav */
@@ -594,6 +613,12 @@
       publications: '.pub',
       projects: '.proj',
     };
+    // Weighted fade where the browser supports scroll-driven animation: each item's
+    // opacity tracks how far it has scrolled into view. Elsewhere, fall back to a
+    // one-shot fade triggered by IntersectionObserver.
+    const weighted = window.CSS && CSS.supports && CSS.supports('animation-timeline', 'view()');
+    if (weighted) document.documentElement.classList.add('scroll-driven');
+
     const fadeItems = [];
     for (const [id, sel] of Object.entries(ITEM_SELECTORS)) {
       const section = document.getElementById(id);
@@ -601,19 +626,28 @@
       const items = section.querySelectorAll(sel);
       items.forEach((el, i) => {
         el.classList.add('fade-item');
-        el.style.transitionDelay = (i * STAGGER_MS) + 'ms';
+        const step = Math.min(i, 6);
+        if (weighted) {
+          // Shift each item's range slightly so neighbours resolve in sequence.
+          el.style.animationRange = 'entry ' + (10 + step * 3) + '% entry ' + (85 - step * 3) + '%';
+        } else {
+          el.style.transitionDelay = (step * STAGGER_MS) + 'ms';
+        }
         fadeItems.push(el);
       });
     }
-    const revealObserver = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
-          revealObserver.unobserve(entry.target);
+
+    if (!weighted) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            revealObserver.unobserve(entry.target);
+          }
         }
-      }
-    }, { threshold: 0.12 });
-    fadeItems.forEach((el) => revealObserver.observe(el));
+      }, { threshold: 0.12 });
+      fadeItems.forEach((el) => revealObserver.observe(el));
+    }
 
     // Sections themselves no longer fade (items inside them do); still needed for nav tracking below.
     const sections = document.querySelectorAll('main section[id]');
