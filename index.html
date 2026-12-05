@@ -191,6 +191,22 @@
     .fact .lede-in { color: var(--ink); font-weight: 650; }
     @media (prefers-color-scheme: dark) { .fact:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.4); } }
 
+    /* ---------- Figure grid ---------- */
+    .figures { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 10px 0 34px; }
+    @media (max-width: 560px) { .figures { grid-template-columns: 1fr; } }
+    .fig {
+      background: var(--paper-card); border: 1px solid var(--rule); border-radius: 12px;
+      overflow: hidden; transition: transform .14s ease, box-shadow .14s ease;
+    }
+    .fig:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(80,50,30,0.10); }
+    @media (prefers-color-scheme: dark) { .fig:hover { box-shadow: 0 10px 26px rgba(0,0,0,0.4); } }
+    .fig img { display: block; width: 100%; height: auto; }
+    .fig figcaption {
+      padding: 10px 14px 12px; border-top: 1px solid var(--rule);
+      color: var(--ink-soft); font-size: 0.84rem; line-height: 1.45;
+    }
+    .fig figcaption b { color: var(--ink); font-weight: 650; }
+
     /* ---------- Sticky sub-nav (floating pill) ---------- */
     .subnav-wrap { position: sticky; top: 14px; z-index: 10; display: flex; justify-content: center; pointer-events: none; }
     .subnav {
@@ -286,6 +302,25 @@
         </div>
       </div>
     </header>
+
+    <div class="figures">
+      <figure class="fig">
+        <img src="img/agentrad.svg" alt="AgentRAD architecture: a clinical query passes through a LangGraph orchestrator to model discovery, deployment and execution agents." loading="lazy" />
+        <figcaption><b>AgentRAD</b> — one query drives model discovery, local deployment and execution.</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="img/radassistant.svg" alt="RadAssistant architecture: an agent drives 3D Slicer through validated imaging tools with visual self-verification and a human approval gate." loading="lazy" />
+        <figcaption><b>RadAssistant</b> — agent actions grounded in validated imaging tools, gated by a human.</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="img/segmentation.svg" alt="Knee MRI segmentation: volumetric studies run through 3D CNN, nnU-Net and SAM2-based models, compared on overlap with expert annotation." loading="lazy" />
+        <figcaption><b>Knee MRI segmentation</b> — comparing 3D CNN, nnU-Net and SAM2-based models.</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="img/guardeval.svg" alt="GuardEval: a unified prompt set run through several LLM moderators and scored on safety, fairness and adversarial robustness." loading="lazy" />
+        <figcaption><b>GuardEval</b> — moderators scored on safety, fairness and robustness, not accuracy alone.</figcaption>
+      </figure>
+    </div>
 
     <div class="subnav-wrap">
       <nav class="subnav" id="subnav" aria-label="Section navigation">

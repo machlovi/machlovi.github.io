@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" width="560" height="320" role="img" aria-label="AgentRAD: a clinical query passes through a LangGraph orchestrator to model discovery, local deployment and execution agents, returning a validated result">
+  <rect width="560" height="320" fill="#ffffff"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+
+    <text x="28" y="40" font-size="14" font-weight="700" fill="#232028">AgentRAD</text>
+    <text x="28" y="60" font-size="12" fill="#857f8c">Multi-agent orchestration for medical model reuse</text>
+
+    <!-- stage 1 -->
+    <rect x="28" y="104" width="104" height="58" rx="10" fill="#f1ece2" stroke="#e7e1d6"/>
+    <text x="80" y="131" font-size="12" fill="#55505c" text-anchor="middle">clinical</text>
+    <text x="80" y="147" font-size="12" fill="#55505c" text-anchor="middle">query</text>
+
+    <path d="M136 133 H 166" stroke="#857f8c" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+
+    <!-- stage 2 -->
+    <rect x="172" y="96" width="116" height="74" rx="10" fill="#ffffff" stroke="#b0472c" stroke-width="1.6"/>
+    <text x="230" y="125" font-size="12" font-weight="700" fill="#b0472c" text-anchor="middle">LangGraph</text>
+    <text x="230" y="143" font-size="12" font-weight="700" fill="#b0472c" text-anchor="middle">orchestrator</text>
+
+    <path d="M292 133 H 322" stroke="#857f8c" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+
+    <!-- stage 3: agent chips -->
+    <rect x="328" y="80" width="118" height="34" rx="8" fill="#ffffff" stroke="#e7e1d6"/>
+    <circle cx="344" cy="97" r="4" fill="#b0472c"/>
+    <text x="356" y="101" font-size="11.5" fill="#55505c">model discovery</text>
+
+    <rect x="328" y="122" width="118" height="34" rx="8" fill="#ffffff" stroke="#e7e1d6"/>
+    <circle cx="344" cy="139" r="4" fill="#b0472c"/>
+    <text x="356" y="143" font-size="11.5" fill="#55505c">local deployment</text>
+
+    <rect x="328" y="164" width="118" height="34" rx="8" fill="#ffffff" stroke="#e7e1d6"/>
+    <circle cx="344" cy="181" r="4" fill="#b0472c"/>
+    <text x="356" y="185" font-size="11.5" fill="#55505c">execution</text>
+
+    <path d="M450 139 H 478" stroke="#857f8c" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+
+    <!-- stage 4 -->
+    <rect x="484" y="110" width="52" height="58" rx="10" fill="#f4e9e2" stroke="#e7e1d6"/>
+    <text x="510" y="135" font-size="11.5" fill="#b0472c" text-anchor="middle">result</text>
+    <text x="510" y="151" font-size="11.5" fill="#b0472c" text-anchor="middle">+ trace</text>
+
+    <!-- feedback loop -->
+    <path d="M510 174 V 236 H 230 V 176" stroke="#857f8c" stroke-width="1.3" fill="none"
+          stroke-dasharray="5 5" marker-end="url(#ar)"/>
+    <text x="370" y="254" font-size="11" fill="#857f8c" text-anchor="middle">re-plan on failed verification</text>
+
+    <text x="28" y="296" font-size="11" fill="#857f8c">single user query &#8594; discovery, deployment and execution without manual setup</text>
+  </g>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#857f8c"/>
+    </marker>
+  </defs>
+</svg>
