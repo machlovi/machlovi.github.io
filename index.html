@@ -118,9 +118,10 @@
     .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
     .section-head h2 { margin-bottom: 0; }
     .exp-list { display: grid; gap: 20px; margin-top: 18px; }
-    .exp { display: grid; grid-template-columns: 132px 1fr; gap: 20px; }
+    .exp { display: grid; grid-template-columns: 158px 1fr; gap: 20px; }
     @media (max-width: 560px) { .exp { grid-template-columns: 1fr; gap: 3px; } }
-    .exp .span { color: var(--accent); font-weight: 650; font-variant-numeric: tabular-nums; font-size: 0.95rem; padding-top: 1px; }
+    .exp .span { color: var(--accent); font-weight: 650; font-variant-numeric: tabular-nums;
+      font-size: 0.85rem; letter-spacing: 0.015em; padding-top: 3px; white-space: nowrap; }
     .exp .role { color: var(--ink); font-weight: 650; margin: 0; font-size: 1rem; }
     .exp .org { color: var(--ink-soft); font-size: 0.97rem; }
     .exp .about { color: var(--ink-soft); font-size: 0.95rem; margin-top: 4px; }
@@ -200,7 +201,8 @@
     }
     .fig:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(80,50,30,0.10); }
     @media (prefers-color-scheme: dark) { .fig:hover { box-shadow: 0 10px 26px rgba(0,0,0,0.4); } }
-    .fig img { display: block; width: 100%; height: auto; }
+    .fig.wide { grid-column: 1 / -1; }
+    .fig img { display: block; width: 100%; height: auto; background: #fff; }
     .fig figcaption {
       padding: 10px 14px 12px; border-top: 1px solid var(--rule);
       color: var(--ink-soft); font-size: 0.84rem; line-height: 1.45;
@@ -304,13 +306,13 @@
     </header>
 
     <div class="figures">
-      <figure class="fig">
-        <img src="img/agentrad.svg" alt="AgentRAD architecture: a clinical query passes through a LangGraph orchestrator to model discovery, deployment and execution agents." loading="lazy" />
-        <figcaption><b>AgentRAD</b> — one query drives model discovery, local deployment and execution.</figcaption>
+      <figure class="fig wide">
+        <img src="img/radflow.jpg" alt="RADflow architecture: a clinical imaging question is planned by an orchestrator and delegated to a radiologist agent, a knowledge agent and a research orchestrator, which search literature and repositories, set up a sandbox, run inference, and return a result with its supporting evidence." loading="lazy" />
+        <figcaption><b>RADflow</b> — an orchestrator delegates a clinical imaging question to a radiologist agent, a knowledge agent and a research orchestrator, which find a published model, stand it up in a sandbox, run it, and return the answer with its evidence.</figcaption>
       </figure>
-      <figure class="fig">
-        <img src="img/radassistant.svg" alt="RadAssistant architecture: an agent drives 3D Slicer through validated imaging tools with visual self-verification and a human approval gate." loading="lazy" />
-        <figcaption><b>RadAssistant</b> — agent actions grounded in validated imaging tools, gated by a human.</figcaption>
+      <figure class="fig wide">
+        <img src="img/radassistant.svg" alt="RadAssistant: the 3D Slicer four-up viewer beside the agent's trace, showing a clinician request, validated tool calls to TotalSegmentator and PyRadiomics, a visual self-verification step, and a human approval gate." loading="lazy" />
+        <figcaption><b>RadAssistant</b> — the agent plans tool calls into 3D Slicer, checks the result it rendered, and writes nothing back until a person signs off.</figcaption>
       </figure>
       <figure class="fig">
         <img src="img/segmentation.svg" alt="Knee MRI segmentation: volumetric studies run through 3D CNN, nnU-Net and SAM2-based models, compared on overlap with expert annotation." loading="lazy" />
@@ -399,7 +401,14 @@
         </div>
         <div class="exp-list">
           <div class="exp">
-            <div class="span">06/2026 &ndash; 08/2026</div>
+            <div class="span">Sep 2026 &ndash; May 2027</div>
+            <div>
+              <p class="role">Course Instructor, Discrete Structures for Computer Science</p>
+              <div class="org">Fordham University, New York, NY</div>
+            </div>
+          </div>
+          <div class="exp">
+            <div class="span">Jun 2026 &ndash; Aug 2026</div>
             <div>
               <p class="role">Summer Research Intern</p>
               <div class="org">NYU Langone Health, New York, NY</div>
@@ -407,26 +416,11 @@
             </div>
           </div>
           <div class="exp">
-            <div class="span">06/2025 &ndash; 06/2026</div>
+            <div class="span">Jun 2025 &ndash; Jun 2026</div>
             <div>
               <p class="role">Volunteer Research Associate</p>
               <div class="org">NYU Langone Health, New York, NY</div>
               <div class="about">Built a DICOM ETL pipeline moving knee/hip MRI and CT studies from Epic to an HPC cluster under IRB/HIPAA guidelines; developed an interactive segmentation workflow that improved accuracy 5% over baseline and cut annotation time 20%.</div>
-            </div>
-          </div>
-          <div class="exp">
-            <div class="span">Fall 2026 &ndash; Spring 2027</div>
-            <div>
-              <p class="role">Course Instructor, Discrete Structures for Computer Science</p>
-              <div class="org">Fordham University, New York, NY</div>
-            </div>
-          </div>
-          <div class="exp">
-            <div class="span">02/2023 &ndash; present</div>
-            <div>
-              <p class="role">Graduate Assistant</p>
-              <div class="org">Fordham University, GSAS, New York, NY</div>
-              <div class="about">Built a Phi-4-based LLM moderation tool outperforming baseline models by 10%; designed a multithreading algorithm that cut Kubernetes processing time 20%.</div>
             </div>
           </div>
           <div class="exp">
@@ -437,7 +431,7 @@
             </div>
           </div>
           <div class="exp">
-            <div class="span">06/2024 &ndash; 08/2024</div>
+            <div class="span">Jun 2024 &ndash; Aug 2024</div>
             <div>
               <p class="role">Risk Reporting Analyst Intern</p>
               <div class="org">Voya Investment Management, New York, NY</div>
@@ -445,7 +439,7 @@
             </div>
           </div>
           <div class="exp">
-            <div class="span">06/2023 &ndash; 08/2023</div>
+            <div class="span">Jun 2023 &ndash; Aug 2023</div>
             <div>
               <p class="role">Risk Reporting Analyst Intern</p>
               <div class="org">Voya Investment Management, New York, NY</div>
@@ -453,7 +447,15 @@
             </div>
           </div>
           <div class="exp">
-            <div class="span">01/2023 &ndash; 02/2023</div>
+            <div class="span">Feb 2023 &ndash; Present</div>
+            <div>
+              <p class="role">Graduate Assistant</p>
+              <div class="org">Fordham University, GSAS, New York, NY</div>
+              <div class="about">Built a Phi-4-based LLM moderation tool outperforming baseline models by 10%; designed a multithreading algorithm that cut Kubernetes processing time 20%.</div>
+            </div>
+          </div>
+          <div class="exp">
+            <div class="span">Jan 2023 &ndash; Feb 2023</div>
             <div>
               <p class="role">Data Scientist Intern</p>
               <div class="org">Maiden Century, New York, NY</div>
